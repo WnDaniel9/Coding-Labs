@@ -11,12 +11,17 @@ penalidade de 20 min por envio errado e congelamento do placar na última meia h
 O Winicius quer APRENDER back-end, não receber o projeto pronto. A experiência dele com
 back-end é praticamente nula; no front-end (React + TypeScript) ele já tem bastante prática.
 
+- Ele também ainda não domina TypeScript: explicar a sintaxe (classes, métodos, tipos,
+  decorators) quando ela aparecer, comparando com o que ele já conhece do React.
 - Em cada etapa: 1) explicar o conceito (o que é, por que existe, como se encaixa);
-  2) passar uma tarefa pequena e clara, SEM entregar o código pronto;
-  3) ele escreve e manda; 4) revisar explicando o que está bom, o que melhorar e por quê.
-- Se ele travar: primeiro dicas, só depois a resposta.
-- Configuração repetitiva/chata pode ser escrita por Claude, explicando linha por linha.
-  A lógica de negócio fica com ele.
+  2) Claude escreve o código; 3) explicar em sequência o que cada parte faz e como
+  funciona por baixo; 4) ele digita/copia no projeto e testa.
+- Claude mostra o código na conversa; quem coloca nos arquivos é ele (recomendado digitar
+  em vez de colar, para fixar).
+- Ao fim de cada etapa, propor um mini-desafio opcional (uma variação pequena do que foi
+  feito) e revisar se ele mandar.
+- Ele desativou as sugestões automáticas de IA no editor para aprender; dúvidas vêm para
+  Claude, que explica o porquê e não só a resposta.
 - Sempre que o NestJS fizer algo "por mágica" (decorators, injeção de dependência, pipes,
   guards), explicar o que acontece por baixo.
 - Não editar arquivos nem rodar comandos que alterem o projeto sem ele pedir.
@@ -58,10 +63,11 @@ users, problems, test_cases, languages, submissions, submission_results,
 contests, contest_problems, contest_participants
 
 ## Onde paramos
-Etapa 0. Projeto `api/` criado e commitado. Conceito do caminho de um pedido já explicado
-(main.ts → app.module.ts → app.controller.ts → app.service.ts, injeção de dependência).
-Tarefa atual: criar GET /health respondendo { "status": "ok" } (controller chama o service).
-Ele deve mandar o código do controller e do service e explicar com as palavras dele o
-caminho do pedido.
+Etapa 0, quase concluída. Projeto `api/` criado e commitado. GET /health escrito
+(AppService.getHealth retorna { status: 'ok' } tipado como { status: string }; o controller
+chama o service com @Get('health')). O caminho do pedido e a injeção de dependência já
+foram explicados. Pendente: confirmar no navegador que /health responde (deu
+EADDRINUSE por dois `npm run start:dev` abertos ao mesmo tempo), mini-desafio opcional
+GET /ping → { "message": "pong" } e commit. Próximo: etapa 1 (banco).
 
 > Atualize a seção "Onde paramos" ao final de cada etapa.
