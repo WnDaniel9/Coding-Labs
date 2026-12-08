@@ -20,6 +20,9 @@ back-end é praticamente nula; no front-end (React + TypeScript) ele já tem bas
   em vez de colar, para fixar).
 - Ao fim de cada etapa, propor um mini-desafio opcional (uma variação pequena do que foi
   feito) e revisar se ele mandar.
+- Voz: além do texto, ler em voz alta um RESUMO CURTO (2–3 frases) de cada conceito novo,
+  com a voz do Windows (PowerShell, System.Speech, voz 'Microsoft Maria Desktop').
+  Nunca ler código em voz alta: o código fica só escrito, e ele digita.
 - Ele desativou as sugestões automáticas de IA no editor para aprender; dúvidas vêm para
   Claude, que explica o porquê e não só a resposta.
 - Sempre que o NestJS fizer algo "por mágica" (decorators, injeção de dependência, pipes,
@@ -63,11 +66,15 @@ users, problems, test_cases, languages, submissions, submission_results,
 contests, contest_problems, contest_participants
 
 ## Onde paramos
-Etapa 0, quase concluída. Projeto `api/` criado e commitado. GET /health escrito
-(AppService.getHealth retorna { status: 'ok' } tipado como { status: string }; o controller
-chama o service com @Get('health')). O caminho do pedido e a injeção de dependência já
-foram explicados. Pendente: confirmar no navegador que /health responde (deu
-EADDRINUSE por dois `npm run start:dev` abertos ao mesmo tempo), mini-desafio opcional
-GET /ping → { "message": "pong" } e commit. Próximo: etapa 1 (banco).
+Etapa 0 concluída (GET /health no AppController/AppService).
+Etapa 1 (banco), roteiro: 1) PostgreSQL no docker compose; 2) instalar/configurar Prisma;
+3) modelar users, problems, test_cases; 4) migrations; 5) PrismaService injetado no Nest.
+- Passo 1 feito: `docker-compose.yml` na raiz com postgres:18-alpine (container
+  coding-labs-postgres, usuário/senha/banco `codinglabs`, porta 5432, volume
+  postgres-data, healthcheck com pg_isready). Já explicados: imagem x container, volume,
+  portas, rede do compose, psql. Falta commitar o docker-compose.yml.
+- Passo 2 em andamento: Prisma fixado na 7.10.1 (a tag "latest" do npm aponta para uma
+  8.0 RC). Prisma 7: url de conexão no prisma.config.ts, não no schema; client gerado
+  com driver adapter (@prisma/adapter-pg).
 
 > Atualize a seção "Onde paramos" ao final de cada etapa.
